@@ -1,28 +1,28 @@
 
-/* ---- kamcza: velikost písma řídí zoom prohlížeče + volba rozvržení slidu podle množství obsahu ----
-   1) Obsah slidu, který DokuWiki rozdělí podnadpisy mimo div.slidecontent, přesune zpět do něj.
-      Poznámku pro prezentujícího (za čarou ----, div.handout) nechá stranou – při promítání se nezobrazuje
-      a nemá vliv na rozvržení (např. obrázkový slide s poznámkou zůstane obrázkovým).
-   2) Výchozí písmo = výška okna / --kamcza-lines (z CSS). Při zoomu (Ctrl + kolečko) se už nepřepočítává,
-      takže zoom písmo opravdu zvětší/zmenší; při změně okna (F11) se přepočítá se zachováním zoomu.
-   3) 1 sloupec přes celou šířku → když se nevejde, 2 sloupce → když se nevejde ani tak, 1 sloupec s posuvníkem.
-   4) Obrázkový slide (v obsahu jen obrázky, žádný text, všechny bez zadané velikosti): obrázky v jedné řadě,
-      stejně vysoké, co největší; je-li některý obrázek širší než 3:1, jsou pod sebou (také stejně vysoké).
-      Mezera mezi obrázky = --kamcza-img-gap (z CSS, podíl šířky/výšky slidu). Chybějící obrázek se vynechá;
-      kliknutí otevře soubor obrázku (ne detail v DokuWiki). Má-li slide prázdný nadpis (===== =====), skryje se
-      i s čarou a obrázky vyplní celou obrazovku. Mají-li všechny obrázky slidu tmavý okraj (průměrný jas okraje < 60 z 255
-      a 80 % jeho bodů < 85, takže jednotlivé hvězdy nevadí), pozadí slidu dostane jeho barvu a nadpis se přebarví na světlo (jen při promítání, ne v osnově).
-   Ručně: <wrap black></wrap> (nebo <WRAP black>…</WRAP>) kdekoli v obsahu slidu → celý slide černý a veškerý text
-      přebarvený na světlo (k-black + k-dark), na jakémkoli slidu; rozvržení se nemění. Prázdná značka se z obsahu odstraní.
-      Barva okraje se měří jednou po načtení obrázku (náhled 32×32 px) a pamatuje se do obnovení stránky.
-   Smíšený slide (text + právě jeden obrázek bez zadané velikosti): obrázek vyplní výšku, která zbude po textu,
-   pokud je to aspoň třetina slidu; jinak platí bod 3.
-   Obrázky se načítají hned (ne líně) a po načtení každého se rozvržení přepočítá – jinak by se pozdě načtený
-   obrázek na skrytém slidu roztáhl až po výpočtu a přetekl.
-   5) Ikony interwiki: S5 nenačítá lib/exe/css.php, kde je DokuWiki generuje – skript si z něj převezme jen čistá pravidla
-      a.interwiki a a.iw_… (bez tiskových stylů a bez pravidel sdílených s jinými odkazy), včetně úprav z conf/userstyle.css.
-   Načítá ho zavaděč na konci lib/plugins/s5/ui/default/slides.js (S5 plugin načítá JS jen odtud) – viz zavadec-slides.js.
-   Aktivní jen s tématem, které nastaví v CSS  body {--kamcza-fit: 1;}  – ostatní témata nechá být. */
+/* ---- kamcza: browser zoom controls the font size + slide layout chosen by the amount of content ----
+   1) Slide content that DokuWiki splits out of div.slidecontent at subheadings is moved back into it.
+      Speaker notes (below a ---- rule, div.handout) are left aside – they are not shown during the presentation
+      and do not affect the layout (e.g. an image slide with a note remains an image slide).
+   2) Default font size = window height / --kamcza-lines (from CSS). It is not recomputed on zoom (Ctrl + wheel),
+      so zooming really makes the text larger/smaller; on window resize (F11) it is recomputed with the zoom preserved.
+   3) 1 full-width column → if it does not fit, 2 columns → if that does not fit either, 1 column with a scrollbar.
+   4) Image slide (content is images only, no text, none with an explicit size): images in a single row,
+      of equal height, as large as possible; if any image is wider than 3:1, they are stacked (also of equal height).
+      Gap between images = --kamcza-img-gap (from CSS, fraction of slide width/height). Missing images are skipped;
+      a click opens the image file (not the DokuWiki detail page). If the slide has an empty heading (===== =====), it is hidden
+      together with its rule and the images fill the whole screen. If all images on the slide have a dark edge (mean edge luminance < 60 of 255
+      and 80% of its pixels < 85, so single stars do not matter), the slide background takes their colour and the heading turns light (only when presenting, not in the outline).
+   Manually: <wrap black></wrap> (or <WRAP black>…</WRAP>) anywhere in the slide content → the whole slide is black and all text
+      is recoloured to light (k-black + k-dark), on any slide; the layout does not change. An empty marker is removed from the content.
+      The edge colour is measured once after the image loads (32×32 px thumbnail) and remembered until the page is reloaded.
+   Mixed slide (text + exactly one image without explicit size): the image fills the height left over by the text,
+   provided it is at least a third of the slide; otherwise rule 3 applies.
+   Images load eagerly (not lazily) and the layout is recomputed after each one loads – otherwise a late image
+   on a hidden slide would expand only after the computation and overflow.
+   5) Interwiki icons: S5 does not load lib/exe/css.php, where DokuWiki generates them – the script takes only the plain
+      a.interwiki and a.iw_… rules from it (no print styles, no rules shared with other links), including changes from conf/userstyle.css.
+   Loaded by the loader at the end of lib/plugins/s5/ui/default/slides.js (the S5 plugin loads JS only from there) – see zavadec-slides.js.
+   Active only with a theme that sets  body {--kamcza-fit: 1;}  in its CSS – other themes are left alone. */
 ;(() => {
   const css = n => document.body && getComputedStyle(document.body).getPropertyValue(n).trim();
   const on = () => css('--kamcza-fit');

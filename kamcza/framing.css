@@ -1,33 +1,33 @@
-/* S5 téma kamcza – rozvržení: celá obrazovka 16:9, bez záhlaví a patičky; 1 nebo 2 sloupce podle množství obsahu */
+/* S5 theme kamcza – layout: full screen, no header or footer; 1 or 2 columns depending on the amount of content */
 
 div#header, div#footer {display: none;}
 .slide {top: 0; left: 0; width: 100%; height: 100%; box-sizing: border-box; padding: 0.6em 2.5% 1.4em; z-index: 2; display: grid; grid-template-rows: auto minmax(0, 1fr);}
 
-/* Obsah slidu – režim volí kamcza-fit.js podle množství textu:
-   výchozí = jeden sloupec přes celou šířku,
-   .k-two  = dva sloupce, nejdřív se plní levý (když se obsah nevejde do jednoho),
-   .k-scroll = jeden sloupec se svislým posuvníkem (když se nevejde ani do dvou; titulní slide nikdy dva sloupce) */
+/* Slide content – kamcza-fit.js picks the mode by the amount of content:
+   default   = one full-width column,
+   .k-two    = two columns, the left one is filled first (when the content does not fit into one),
+   .k-scroll = one column with a vertical scrollbar (when it does not fit into two either; the title slide never gets two columns) */
 .slide > .slidecontent {overflow: hidden; min-height: 0;}
 .slide > .slidecontent.k-two {column-count: 2; column-gap: 2.5em; column-rule: 1px solid #eeeeee; column-fill: auto;}
 .slide > .slidecontent.k-scroll {overflow-y: auto; scrollbar-width: thin; padding-right: 0.5em;}
 
-/* Smíšený slide s jedním obrázkem bez zadané velikosti: obrázek vyplní zbytek výšky (rozměry počítá kamcza-fit.js) */
+/* Mixed slide with a single image without explicit size: the image fills the remaining height (dimensions computed by kamcza-fit.js) */
 .slide > .slidecontent.k-fill img {max-width: none; max-height: none;}
 
-/* Obrázkový slide (jen obrázky bez zadané velikosti): řada stejně vysokých obrázků (nebo pod sebou, také stejně vysoké,
-   je-li některý širší než 3:1), rozměry i mezery počítá kamcza-fit.js. Mezera = podíl šířky (řada) / výšky (sloupec) slidu. */
+/* Image slide (only images without explicit size): a row of images of equal height (or a stack, also of equal height,
+   if any of them is wider than 3:1); dimensions and gaps are computed by kamcza-fit.js. Gap = fraction of the slide width (row) / height (stack). */
 body {--kamcza-img-gap: 0.06;}
 .slide > .slidecontent.k-imgslide {display: flex; align-items: center;}
 .k-imgs {display: flex; justify-content: center; align-items: center; width: 100%; height: 100%;}
 .k-imgs a, .k-imgs img {display: block; flex: none;}
 .slide > .slidecontent .k-imgs img {max-width: none; max-height: none; margin: 0; object-fit: contain;}
-/* Obrázkový slide s prázdným nadpisem (===== =====): bez nadpisu a čáry, obrázky přes celou obrazovku */
+/* Image slide with an empty heading (===== =====): no heading or rule, images fill the whole screen */
 .slide.k-notitle {grid-template-rows: minmax(0, 1fr); padding: 0;}
 .slide.k-notitle > h1 {display: none;}
-/* Obrázkový slide s tmavým jednolitým okrajem obrázků: pozadí v barvě okraje, světlý nadpis (třídu a barvu dává kamcza-fit.js) */
+/* Image slide whose images have a uniformly dark edge: background in the edge colour, light heading (class and colour set by kamcza-fit.js) */
 .slide.k-dark {background: var(--k-bg, #000);}
 .slide.k-dark > h1 {color: #eeeeee; border-bottom-color: #444444;}
-/* Ručně černý slide (<wrap black></wrap> kdekoli na slidu): přebarvení veškerého obsahu pro tmavé pozadí */
+/* Manually black slide (<wrap black></wrap> anywhere on the slide): all content recoloured for a dark background */
 .slide.k-dark {color: #dddddd;}
 .slide.k-dark h2, .slide.k-dark h3, .slide.k-dark h4, .slide.k-dark h5 {color: #eeeeee;}
 .slide.k-dark a:link, .slide.k-dark a:visited {color: #7fb6ea;}

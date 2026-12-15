@@ -1,8 +1,8 @@
 
-/* ---- kamcza: zavaděč – tento blok jednou připojit na konec lib/plugins/s5/ui/default/slides.js ----
-   Načte ui/<téma>/kamcza-fit.js, jen když prezentace používá téma kamcza. Synchronně přes document.write,
-   aby skript běžel ještě před dočtením stránky (stejné pořadí, jako kdyby byl přímo zde).
-   ?t= obchází mezipaměť prohlížeče, takže po aktualizaci tématu stačí obnovit stránku. Úvodní středník musí zůstat. */
+/* ---- kamcza: loader – append this block once to the end of lib/plugins/s5/ui/default/slides.js ----
+   Loads ui/<theme>/kamcza-fit.js only when the presentation uses the kamcza theme. Synchronous via document.write,
+   so that the script runs before the page finishes parsing (same order as if it were placed right here).
+   ?t= bypasses the browser cache, so reloading the page is enough after a theme update. The leading semicolon must stay. */
 ;(() => {
   const h = document.getElementById('slideProj')?.getAttribute('href') || '';
   if (/\/kamcza\/slides\.css$/.test(h)) document.write('<script src="' + h.replace(/slides\.css$/, 'kamcza-fit.js') + '?t=' + Date.now() + '"><\/script>');

@@ -1,16 +1,16 @@
-/* S5 téma kamcza – vzhled podle šablony DokuWiki (barvy ze style.ini) + vlastní úpravy z userstyle.css */
+/* S5 theme kamcza – looks like the default DokuWiki template (colours from its style.ini) + a few custom rules from userstyle.css */
 
-/* Příznak pro skript volby sloupců (kamcza-fit.js) */
+/* Flag for the layout script (kamcza-fit.js) */
 body {--kamcza-fit: 1;}
 
 html, body {margin: 0; padding: 0;}
 body {background: #ffffff; color: #333333; font-family: Arial, sans-serif; line-height: 1.4;}
 
-/* Výchozí velikost písma: kolik řádků textu se vejde na výšku obrazovky (při zoomu 100 %).
-   Větší číslo = menší písmo. Za běhu pak velikost řídí zoom prohlížeče (Ctrl + kolečko). */
+/* Default font size: how many lines of text fit the screen height (at 100% zoom).
+   Higher number = smaller text. From then on, browser zoom (Ctrl + wheel) controls the size. */
 body {--kamcza-lines: 36; font-size: 22px;}
 
-/* ---------- nadpisy (v S5 je vše o úroveň výš: wiki h2 = h1 slidu) ---------- */
+/* ---------- headings (S5 shifts everything one level up: wiki h2 = slide h1) ---------- */
 .slide h1, .slide h2, .slide h3, .slide h4, .slide h5 {font-weight: bold; line-height: 1.2; padding: 0; color: #333333; break-after: avoid;}
 .slide h1 {font-size: 1.5em; margin: 0 0 0.4em; padding-bottom: 0.15em; border-bottom: 1px solid #dddddd;}
 .slide h2 {font-size: 1.125em; margin: 1em 0 0.2em;}
@@ -48,7 +48,7 @@ sub, sup {font-size: 0.8em; line-height: 1;}
 small {font-size: 0.8em;}
 hr {border-top: 1px solid #cccccc; border-bottom: 0; height: 0;}
 
-/* ---------- kód ---------- */
+/* ---------- code ---------- */
 .slide pre, .slide code, .slide samp, .slide kbd {font-family: Consolas, "Andale Mono WT", "Andale Mono", "Bitstream Vera Sans Mono", "Nimbus Mono L", Monaco, "Courier New", monospace; font-size: 0.9em; background-color: #fbfaf9; color: #333333; box-shadow: inset 0 0 0.3em #cccccc; border-radius: 2px;}
 .slide code {padding: 0 0.2em;}
 .slide pre {border: 1px solid #cccccc; box-shadow: inset 0 0 0.5em #cccccc; padding: 0.5em 0.8em; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid;}
@@ -56,25 +56,25 @@ hr {border-top: 1px solid #cccccc; border-bottom: 0; height: 0;}
 .slide dl.code dt, .slide dl.file dt {font-size: 0.8em; color: #666666;}
 .slide dl.code dd, .slide dl.file dd {margin: 0;}
 
-/* ---------- citace ---------- */
+/* ---------- quotes ---------- */
 .slide blockquote {padding: 0 0.5em; border: solid #cccccc; border-width: 0 0 0 0.25em;}
 .slide blockquote blockquote {margin: 0;}
 .slide blockquote p {margin: 0;}
 
-/* ---------- tabulky ---------- */
+/* ---------- tables ---------- */
 .slide table {border-collapse: collapse; border-spacing: 0; empty-cells: show; border: 1px solid #cccccc; break-inside: avoid;}
 .slide th, .slide td {padding: 0.2em 0.4em; vertical-align: top; border: 1px solid #cccccc;}
 .slide th {font-weight: bold; background-color: #eeeeee; text-align: left;}
 .slide div.table {overflow: visible;}
 
-/* ---------- obrázky ---------- */
+/* ---------- images ---------- */
 .slide img {border: 0; vertical-align: middle; max-width: 100%; max-height: 80vh; height: auto; break-inside: avoid;}
 .slide img.medialeft {float: left; margin: 0.2em 0.8em 0.2em 0;}
 .slide img.mediaright {float: right; margin: 0.2em 0 0.2em 0.8em;}
 .slide img.mediacenter {display: block; margin: 0.3em auto;}
 .slide img.icon {height: 1em; width: auto; vertical-align: -0.1em;}
 
-/* ---------- Wrap plugin (jeho CSS se do S5 nenačítá) ---------- */
+/* ---------- Wrap plugin (S5 does not load its CSS) ---------- */
 .slide div.wrap_obr {margin: 0.3em auto 1em; font-style: italic; text-align: center; width: 80%;}
 .slide div.wrap_tabulka {margin: 0.8em 0 0.3em; font-style: italic;}
 .slide .wrap_group:after {content: ""; display: table; clear: both;}
@@ -87,7 +87,7 @@ hr {border-top: 1px solid #cccccc; border-bottom: 0; height: 0;}
 .slide .wrap_important {background: #ffd39f;}
 .slide .wrap_alert {background: #ffbcaf;}
 
-/* ---------- ovládání S5 (skryté, objeví se při najetí myší vpravo dole) ---------- */
+/* ---------- S5 controls (hidden, appear on hover in the bottom right corner) ---------- */
 div#controls {position: absolute; left: 50%; bottom: 0; width: 50%; text-align: right; font: bold 0.9em Arial, sans-serif;}
 html>body div#controls {position: fixed; padding: 0 0 1em 0; top: auto;}
 div#controls form {position: absolute; bottom: 0; right: 0; width: 100%; margin: 0; padding: 0;}
@@ -98,7 +98,7 @@ div#controls form {position: absolute; bottom: 0; right: 0; width: 100%; margin:
 #controls :focus {outline: 1px dotted #2b73b7;}
 #currentSlide {text-align: right; font-size: 0.6em; color: #999999;}
 
-/* ---------- ostatní z S5 ---------- */
+/* ---------- other S5 rules ---------- */
 .note {display: none;}
 .incremental, .incremental *, .incremental *:after {color: #dddddd; visibility: visible;}
 img.incremental {visibility: hidden;}

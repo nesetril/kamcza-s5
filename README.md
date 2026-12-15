@@ -1,28 +1,30 @@
-# kamcza – téma pro S5 plugin DokuWiki
+# kamcza – a theme for the DokuWiki S5 plugin
 
-Téma `kamcza` slouží k promítání wiki stránek po logických blocích velikosti obrazovky, hlavně při výuce. Vzhledem odpovídá šabloně DokuWiki na dataearth.cz (písmo Arial, barvy ze `style.ini`, boxy Wrap pluginu a citace z `userstyle.css`). Slidy jsou na celou obrazovku, bez záhlaví a patičky.
+`kamcza` is a slide show theme for the [S5 plugin](https://www.dokuwiki.org/plugin:s5) that **looks like the default DokuWiki template**. Slides keep the font, colours, headings, links, lists, tables and code blocks of the wiki page they come from, so the audience sees the same page, just split into screen-sized blocks. It was made for teaching directly from a wiki. Slides are full screen, with no header or footer.
 
-## Instalace
+## Installation
 
-Složku `kamcza/` zkopíruj do `lib/plugins/s5/ui/`. Obsah souboru `kamcza/zavadec-slides.js` jednou připoj na konec `lib/plugins/s5/ui/default/slides.js`, protože S5 plugin načítá JavaScript jen odtud. Zavaděč pak načte `kamcza-fit.js`, jen když prezentace používá téma kamcza, takže ostatní témata zůstanou beze změny. V Administraci → Konfigurace nastav v sekci S5 téma `kamcza`. Při aktualizaci pluginu přes Extension Manager se `slides.js` přepíše, a zavaděč je proto potřeba připojit znovu.
+Copy the `kamcza/` folder to `lib/plugins/s5/ui/`. Append the contents of `kamcza/zavadec-slides.js` (the loader) once to the end of `lib/plugins/s5/ui/default/slides.js`, because the S5 plugin loads JavaScript only from there. The loader then loads `kamcza-fit.js` only when a presentation uses the kamcza theme, so other themes are not affected. Finally, select the `kamcza` theme in the S5 section of Admin → Configuration Settings.
 
-## Co téma umí
+Updating the plugin through the Extension Manager overwrites `slides.js`, so the loader has to be appended again afterwards.
 
-Velikost písma řídí zoom prohlížeče (Ctrl + kolečko). Výchozí velikost se odvozuje z výšky okna a proměnné `--kamcza-lines` v `pretty.css`. Původní přepočítávání písma v S5 je vypnuté, protože se se zoomem pralo.
+## Features
 
-Rozvržení slidu se volí podle množství obsahu. Nejdřív se zkusí jeden sloupec přes celou šířku, a pokud se obsah nevejde, dva sloupce plněné zleva. Když se nevejde ani tak, zůstane jeden sloupec s posuvníkem. Titulní slide nikdy nedostane dva sloupce. Poznámky pro prezentujícího (za čarou `----`) se nepromítají a na rozvržení nemají vliv.
+**Look of the default template.** The theme uses Arial and the default template's colours from `style.ini`. It also styles Wrap plugin boxes, whose CSS S5 does not load. Interwiki link icons are taken from `lib/exe/css.php`, including any changes made in `conf/userstyle.css`. To scale them with the text, add `.dokuwiki a.interwiki {background-size: 1em; padding-left: 1.2em;}` there.
 
-Obrázkový slide obsahuje jen obrázky bez zadané velikosti a žádný text. Obrázky na něm jsou vedle sebe, stejně vysoké a co největší. Pokud je některý širší než 3 : 1, řadí se pod sebe. Mezeru mezi nimi určuje `--kamcza-img-gap` ve `framing.css`. Slide s prázdným nadpisem (`===== =====`) ukáže obrázky přes celou obrazovku. Na smíšeném slidu s jediným obrázkem bez zadané velikosti vyplní obrázek zbytek výšky, pokud zbývá aspoň třetina slidu. Kliknutí na obrázek otevře přímo soubor, ne detail v DokuWiki.
+**Font size controlled by browser zoom** (Ctrl + wheel). The default size is derived from the window height and the `--kamcza-lines` variable in `pretty.css`. The original S5 font rescaling is disabled because it worked against the zoom.
 
-Tmavé pozadí se nastaví automaticky, když mají všechny obrázky slidu tmavý okraj (průměrný jas okraje pod 60 a 80 % bodů pod 85). Ručně ho vynutí značka `<wrap black></wrap>` kdekoli na slidu. Ta přebarví i text, odkazy, seznamy, tabulky, kód a citace.
+**Automatic layout.** A slide starts as one full-width column. If the content does not fit, it gets two columns, filled from the left. If it still does not fit, it goes back to one column with a scrollbar. The title slide never gets two columns. Speaker notes (below a `----` rule) are not shown and do not affect the layout.
 
-Ikony interwiki odkazů se načítají z `lib/exe/css.php`, protože S5 hlavní styly wiki nenačítá. Jejich velikost se řídí v `userstyle.css` wiki pravidlem `.dokuwiki a.interwiki {background-size: 1em; padding-left: 1.2em;}`.
+**Image slides.** On a slide that contains only images without an explicit size, the images are placed side by side, at equal height and as large as possible. If any of them is wider than 3:1, they are stacked instead. The gap is set by `--kamcza-img-gap` in `framing.css`. An empty heading (`===== =====`) makes the images fill the whole screen. On a slide with text and a single image without an explicit size, the image fills the remaining height if at least a third of the slide is left. Clicking an image on an image slide opens the file itself, not the DokuWiki detail page.
 
-## Soubory
+**Dark background.** It is applied automatically when all images on an image slide have a dark edge (mean edge luminance below 60 and 80% of edge pixels below 85). To force it on any slide, put `<wrap black></wrap>` (Wrap plugin) anywhere on it. Text, links, lists, tables, code and quotes are recoloured to match.
 
-- `slides.css` – vstupní styl tématu, importuje ostatní
-- `s5-core.css` – nezbytné jádro S5, neupravovat
-- `framing.css` – rozvržení slidů, sloupce, obrázkové a tmavé slidy
-- `pretty.css` – vzhled (písmo, barvy, nadpisy, tabulky, Wrap boxy)
-- `kamcza-fit.js` – logika rozvržení, velikosti písma, obrázků a tmavého pozadí
-- `zavadec-slides.js` – blok k připojení na konec `ui/default/slides.js`
+## Files
+
+- `slides.css` – theme entry point, imports the other stylesheets
+- `s5-core.css` – essential S5 core, do not edit
+- `framing.css` – slide layout, columns, image slides and dark slides
+- `pretty.css` – appearance (font, colours, headings, tables, Wrap boxes)
+- `kamcza-fit.js` – logic for layout, font size, images and dark background
+- `zavadec-slides.js` – loader to append to `ui/default/slides.js`
