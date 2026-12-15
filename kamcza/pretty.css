@@ -1,0 +1,105 @@
+/* S5 téma kamcza – vzhled podle šablony DokuWiki (barvy ze style.ini) + vlastní úpravy z userstyle.css */
+
+/* Příznak pro skript volby sloupců (kamcza-fit.js) */
+body {--kamcza-fit: 1;}
+
+html, body {margin: 0; padding: 0;}
+body {background: #ffffff; color: #333333; font-family: Arial, sans-serif; line-height: 1.4;}
+
+/* Výchozí velikost písma: kolik řádků textu se vejde na výšku obrazovky (při zoomu 100 %).
+   Větší číslo = menší písmo. Za běhu pak velikost řídí zoom prohlížeče (Ctrl + kolečko). */
+body {--kamcza-lines: 36; font-size: 22px;}
+
+/* ---------- nadpisy (v S5 je vše o úroveň výš: wiki h2 = h1 slidu) ---------- */
+.slide h1, .slide h2, .slide h3, .slide h4, .slide h5 {font-weight: bold; line-height: 1.2; padding: 0; color: #333333; break-after: avoid;}
+.slide h1 {font-size: 1.5em; margin: 0 0 0.4em; padding-bottom: 0.15em; border-bottom: 1px solid #dddddd;}
+.slide h2 {font-size: 1.125em; margin: 1em 0 0.2em;}
+.slide h3 {font-size: 1em; margin: 1em 0 0.2em;}
+.slide h4, .slide h5 {font-size: 0.875em; margin: 0.7em 0 0;}
+.slidecontent > :first-child, .slidecontent > div:first-child > :first-child {margin-top: 0;}
+
+#slide0 h1 {font-size: 2em; margin: 0.6em 0 0.5em; border: none;}
+
+/* ---------- text ---------- */
+.slide p {margin: 0.5em 0;}
+.slide ul, .slide ol, .slide dl, .slide pre, .slide table, .slide blockquote {margin: 0 0 0.6em; padding: 0;}
+.slide ul, .slide ol {padding-left: 1.5em;}
+.slide li {margin: 0 0 0 1.5em; padding: 0;}
+.slide li .li {break-inside: avoid;}
+.slide li ul, .slide li ol {margin-bottom: 0;}
+.slide ul {list-style: square outside;}
+.slide ol {list-style: decimal outside;}
+.slide ol ol {list-style-type: lower-alpha;}
+.slide ol ol ol {list-style-type: upper-roman;}
+.slide ul li {color: #999999;}
+.slide ol li {color: #666666;}
+.slide li .li {color: #333333;}
+.slide .wrap_ola ol {list-style-type: lower-alpha;}
+
+a:link, a:visited {text-decoration: none; color: #2b73b7;}
+a:hover {text-decoration: underline;}
+a.wikilink1 {color: #008800;}
+a.wikilink2 {color: #dd3300;}
+a.urlextern {padding-left: 0 !important; background: none !important;}
+.external:after {content: none;}
+
+mark {background-color: #ffff99; color: inherit;}
+sub, sup {font-size: 0.8em; line-height: 1;}
+small {font-size: 0.8em;}
+hr {border-top: 1px solid #cccccc; border-bottom: 0; height: 0;}
+
+/* ---------- kód ---------- */
+.slide pre, .slide code, .slide samp, .slide kbd {font-family: Consolas, "Andale Mono WT", "Andale Mono", "Bitstream Vera Sans Mono", "Nimbus Mono L", Monaco, "Courier New", monospace; font-size: 0.9em; background-color: #fbfaf9; color: #333333; box-shadow: inset 0 0 0.3em #cccccc; border-radius: 2px;}
+.slide code {padding: 0 0.2em;}
+.slide pre {border: 1px solid #cccccc; box-shadow: inset 0 0 0.5em #cccccc; padding: 0.5em 0.8em; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid;}
+.slide pre code {box-shadow: none; padding: 0; background: none;}
+.slide dl.code dt, .slide dl.file dt {font-size: 0.8em; color: #666666;}
+.slide dl.code dd, .slide dl.file dd {margin: 0;}
+
+/* ---------- citace ---------- */
+.slide blockquote {padding: 0 0.5em; border: solid #cccccc; border-width: 0 0 0 0.25em;}
+.slide blockquote blockquote {margin: 0;}
+.slide blockquote p {margin: 0;}
+
+/* ---------- tabulky ---------- */
+.slide table {border-collapse: collapse; border-spacing: 0; empty-cells: show; border: 1px solid #cccccc; break-inside: avoid;}
+.slide th, .slide td {padding: 0.2em 0.4em; vertical-align: top; border: 1px solid #cccccc;}
+.slide th {font-weight: bold; background-color: #eeeeee; text-align: left;}
+.slide div.table {overflow: visible;}
+
+/* ---------- obrázky ---------- */
+.slide img {border: 0; vertical-align: middle; max-width: 100%; max-height: 80vh; height: auto; break-inside: avoid;}
+.slide img.medialeft {float: left; margin: 0.2em 0.8em 0.2em 0;}
+.slide img.mediaright {float: right; margin: 0.2em 0 0.2em 0.8em;}
+.slide img.mediacenter {display: block; margin: 0.3em auto;}
+.slide img.icon {height: 1em; width: auto; vertical-align: -0.1em;}
+
+/* ---------- Wrap plugin (jeho CSS se do S5 nenačítá) ---------- */
+.slide div.wrap_obr {margin: 0.3em auto 1em; font-style: italic; text-align: center; width: 80%;}
+.slide div.wrap_tabulka {margin: 0.8em 0 0.3em; font-style: italic;}
+.slide .wrap_group:after {content: ""; display: table; clear: both;}
+.slide .wrap_column {float: left; box-sizing: border-box; margin-right: 1.5em;}
+.slide .wrap_half {width: calc(50% - 0.75em);}
+.slide .wrap_column:last-child {margin-right: 0;}
+.slide .wrap_box, .slide .wrap_info, .slide .wrap_tip, .slide .wrap_important, .slide .wrap_alert {padding: 0.3em 0.6em; margin: 0 0 0.6em; border-radius: 3px; background: #f4f4f4; break-inside: avoid;}
+.slide .wrap_info {background: #d1d7df;}
+.slide .wrap_tip {background: #f5f0c8;}
+.slide .wrap_important {background: #ffd39f;}
+.slide .wrap_alert {background: #ffbcaf;}
+
+/* ---------- ovládání S5 (skryté, objeví se při najetí myší vpravo dole) ---------- */
+div#controls {position: absolute; left: 50%; bottom: 0; width: 50%; text-align: right; font: bold 0.9em Arial, sans-serif;}
+html>body div#controls {position: fixed; padding: 0 0 1em 0; top: auto;}
+div#controls form {position: absolute; bottom: 0; right: 0; width: 100%; margin: 0; padding: 0;}
+#controls #navLinks a {padding: 0; margin: 0 0.5em; background: transparent; border: none; color: #999999; cursor: pointer;}
+#controls #navList {height: 1em;}
+#controls #navList #jumplist {position: absolute; bottom: 0; right: 0; background: #ffffff; color: #333333;}
+#controls :active {color: #2b73b7 !important;}
+#controls :focus {outline: 1px dotted #2b73b7;}
+#currentSlide {text-align: right; font-size: 0.6em; color: #999999;}
+
+/* ---------- ostatní z S5 ---------- */
+.note {display: none;}
+.incremental, .incremental *, .incremental *:after {color: #dddddd; visibility: visible;}
+img.incremental {visibility: hidden;}
+.slide .current {color: #dd3300;}
