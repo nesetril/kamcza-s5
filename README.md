@@ -28,3 +28,9 @@ Updating the plugin through the Extension Manager overwrites `slides.js`, so the
 - `pretty.css` – appearance (font, colours, headings, tables, Wrap boxes)
 - `kamcza-fit.js` – logic for layout, font size, images and dark background
 - `zavadec-slides.js` – loader to append to `ui/default/slides.js`
+
+## How it was made
+
+The code was written by Claude (Anthropic's AI assistant) to the specification of Kamil Nešetřil, who uses DokuWiki for teaching. You could call it vibe coding, but not the kind where the first output is accepted. The theme went through 18 versions before it was published here. The author tested it intensively on his own wiki pages, reported what did not work, and discussed the trade-offs before changes were made. Many of the rules above, such as the order of layouts or the dark background detection, come from that process.
+
+It has been tuned to one wiki and its content, so other setups may reveal problems that have not come up yet. Bug reports are welcome in Issues.
