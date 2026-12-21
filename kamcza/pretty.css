@@ -1,15 +1,14 @@
-/* S5 theme kamcza – looks like the default DokuWiki template (colours from its style.ini) + a few custom rules from userstyle.css.
-   Shared by the slides (slides.css) and the handout (handout.css), so it contains no rules for positioning on the screen. */
+/* kamcza – look of the default DokuWiki template, shared by slides and handout */
 
 /* ---------- colours ---------- */
-/* Light: the default; Wrap boxes have a light background even on a dark slide, so they always use it */
+/* Light; Wrap boxes stay light on dark slides too */
 body, .slide .wrap_box, .slide .wrap_info, .slide .wrap_tip, .slide .wrap_important, .slide .wrap_alert {
   --k-text: #333333; --k-heading: #333333; --k-heading-rule: #dddddd;
   --k-link: #2b73b7; --k-wikilink1: #008800; --k-wikilink2: #dd3300;
   --k-ul-marker: #999999; --k-ol-marker: #666666;
   --k-border: #cccccc; --k-column-rule: #eeeeee; --k-th-bg: #eeeeee;
   --k-code-bg: #fbfaf9; --k-code-shadow: #cccccc; --k-pre-shadow-size: 0.5em;
-  --k-mark-bg: #ffff99; --k-mark-text: initial; /* initial = as the surrounding text */
+  --k-mark-bg: #ffff99; --k-mark-text: initial; /* initial = inherit */
 }
 .slide, .slide .wrap_box, .slide .wrap_info, .slide .wrap_tip, .slide .wrap_important, .slide .wrap_alert {color: var(--k-text);}
 
@@ -17,11 +16,10 @@ body, .slide .wrap_box, .slide .wrap_info, .slide .wrap_tip, .slide .wrap_import
 html, body {margin: 0; padding: 0;}
 body {background: #ffffff; color: var(--k-text); font-family: Arial, sans-serif; line-height: 1.4;}
 
-/* Default font size: how many lines of text fit the screen height (at 100% zoom; the handout has its own size).
-   Higher number = smaller text. From then on, browser zoom (Ctrl + wheel) controls the size. */
+/* Lines of text per screen height at 100% zoom; higher = smaller text */
 body {--kamcza-lines: 36; font-size: 22px;}
 
-/* ---------- headings (S5 shifts everything one level up: wiki h2 = slide h1) ---------- */
+/* ---------- headings (wiki h2 = slide h1) ---------- */
 .slide h1, .slide h2, .slide h3, .slide h4, .slide h5 {font-weight: bold; line-height: 1.2; padding: 0; color: var(--k-heading); break-after: avoid;}
 .slide h1 {font-size: 1.5em; margin: 0 0 0.4em; padding-bottom: 0.15em; border-bottom: 1px solid var(--k-heading-rule);}
 .slide h2 {font-size: 1.125em; margin: 1em 0 0.2em;}
@@ -76,7 +74,7 @@ hr {border-top: 1px solid var(--k-border); border-bottom: 0; height: 0;}
 .slide table {border-collapse: collapse; border-spacing: 0; empty-cells: show; border: 1px solid var(--k-border); break-inside: avoid;}
 .slide th, .slide td {padding: 0.2em 0.4em; vertical-align: top; border: 1px solid var(--k-border);}
 .slide th {font-weight: bold; background-color: var(--k-th-bg); text-align: left;}
-/* Cell alignment set in the wiki syntax by two or more spaces */
+/* Alignment from the wiki syntax */
 .slide th.leftalign, .slide td.leftalign {text-align: left;}
 .slide th.centeralign, .slide td.centeralign {text-align: center;}
 .slide th.rightalign, .slide td.rightalign {text-align: right;}
@@ -89,7 +87,7 @@ hr {border-top: 1px solid var(--k-border); border-bottom: 0; height: 0;}
 .slide img.mediacenter {display: block; margin: 0.3em auto;}
 .slide img.icon {height: 1em; width: auto; vertical-align: -0.1em;}
 
-/* ---------- Wrap plugin (S5 does not load its CSS) ---------- */
+/* ---------- Wrap plugin (its CSS is not loaded by S5) ---------- */
 .slide div.wrap_obr {margin: 0.3em auto 1em; font-style: italic; text-align: center; width: 80%;}
 .slide div.wrap_tabulka {margin: 0.8em 0 0.3em; font-style: italic;}
 .slide .wrap_group:after {content: ""; display: table; clear: both;}

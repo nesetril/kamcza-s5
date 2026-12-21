@@ -1,38 +1,10 @@
 
-/* ---- kamcza: browser zoom controls the font size + slide layout chosen by the amount of content ----
-   1) Slide content that DokuWiki splits out of div.slidecontent at subheadings is moved back into it.
-      Speaker notes (below a ---- rule, div.handout) are left aside – they are not shown during the presentation
-      and do not affect the layout (e.g. an image slide with a note remains an image slide).
-   2) Default font size = window height / --kamcza-lines (from CSS). It is not recomputed on zoom (Ctrl + wheel),
-      so zooming really makes the text larger/smaller; on window resize (F11) it is recomputed with the zoom preserved.
-      After returning from the outline, both the font size and the layout are recomputed as soon as the theme CSS is loaded again.
-   3) 1 full-width column → if it does not fit, 2 columns → if that does not fit either, 1 column with a scrollbar.
-      Always 1 column (with a scrollbar if needed): the title slide, slides with a table and slides with a hidden heading.
-   4) Image slide (content is images only, no text, none with an explicit size): images in a single row,
-      of equal height, as large as possible; if any image is wider than 3:1, they are stacked (also of equal height).
-      Gap between images = --kamcza-img-gap (from CSS, fraction of slide width/height). Missing images are skipped;
-      a click opens the image file (not the DokuWiki detail page). If all images on the slide have a dark edge (mean edge luminance < 60 of 255
-      and 80% of its pixels < 85, so single stars do not matter), the slide background takes their colour and the heading turns light (only when presenting, not in the outline).
-   Manually: <wrap black></wrap> (or <WRAP black>…</WRAP>) anywhere in the slide content → the whole slide is black and all text
-      is recoloured to light (k-black + k-dark), on any slide; the layout does not change. An empty marker is removed from the content.
-      The edge colour is measured once after the image loads (32×32 px thumbnail) and remembered until the page is reloaded.
-   Hidden heading: if the heading is empty (===== =====) or contains any of the characters ⛶ ⤢ 🗖 🖵, alone or with other text
-      (===== Map of Prague ⛶ =====), it is hidden together with its rule on any slide (k-notitle). On an image slide
-      the images then fill the whole screen without margins (k-full); other content is laid out as usual.
-   Mixed slide (text + exactly one image without explicit size): the image fills the height left over by the text,
-   provided it is at least a third of the slide; otherwise rule 3 applies.
-   Images load eagerly (not lazily) and the layout is recomputed after each one loads – otherwise a late image
-   on a hidden slide would expand only after the computation and overflow.
-   5) Interwiki icons: S5 does not load lib/exe/css.php, where DokuWiki generates them – the script takes only the plain
-      a.interwiki and a.iw_… rules from it (no print styles, no rules shared with other links), including changes from conf/userstyle.css.
-   6) Handout (the S5 outline view, key T) and print: S5 switches the theme off there, so handout.css is loaded for them.
-   Loaded by the loader at the end of lib/plugins/s5/ui/default/slides.js (the S5 plugin loads JS only from there) – see loader.js.
-   Active only while the presentation is shown with a theme that sets  body {--kamcza-fit: 1;}  – the outline and other themes are left alone. */
+/* kamcza – font size, slide layout, dark background and handout; loaded by loader.js. Rules are described in README.md. */
 ;(() => {
   const css = n => document.body && getComputedStyle(document.body).getPropertyValue(n).trim();
   const on = () => css('--kamcza-fit');
   const contents = () => document.querySelectorAll('.presentation > .slide > .slidecontent');
-  const sized = i => i.hasAttribute('width') || i.hasAttribute('height') || i.classList.contains('icon'); /* image with an explicit size */
+  const sized = i => i.hasAttribute('width') || i.hasAttribute('height') || i.classList.contains('icon'); /* explicit size */
   const loaded = i => i.naturalWidth && i.naturalHeight;
   const sum = a => a.reduce((x, y) => x + y, 0);
   const mean = (px, k) => sum(px.map(q => q[k])) / px.length;
@@ -43,6 +15,7 @@
   fontScale = () => {
     if (!on()) { dpr = 0; return s5scale(); }
     dpr0 ??= devicePixelRatio;
+    /* on zoom keep the size, so that zoom really changes the text */
     const zoomed = dpr && dpr != devicePixelRatio;
     dpr = devicePixelRatio;
     if (!zoomed) fontSize(Math.round(innerHeight * dpr / dpr0 / (+css('--kamcza-lines') || 36)) + 'px');
@@ -53,12 +26,13 @@
   const handout = document.createElement('link'), s5toggle = toggle;
   const showHandout = () => { handout.media = s5mode ? 'print' : 'screen, print'; };
   handout.rel = 'stylesheet';
-  handout.media = 'screen, print'; /* until the presentation starts, S5 shows the outline */
+  handout.media = 'screen, print'; /* S5 shows the outline until the presentation starts */
   handout.href = document.getElementById('slideProj').href.replace(/slides\.css$/, 'handout.css');
   document.head.append(handout);
   toggle = () => { s5toggle(); showHandout(); };
 
-  /* ---------- preparation of a slide, once after the page is parsed (c = div.slidecontent, s = div.slide) ---------- */
+  /* ---------- slide preparation, once (c = div.slidecontent, s = div.slide) ---------- */
+  /* DokuWiki puts content after a subheading outside div.slidecontent */
   const gather = (c, s) => {
     const all = [...s.childNodes];
     c.append(...all.slice(all.indexOf(c) + 1).filter(n => !n.classList?.contains('handout')));
@@ -79,7 +53,7 @@
     if (!h || noHeading.test(h)) s.classList.add('k-notitle');
   };
   const watchImages = c => c.querySelectorAll('img').forEach(i => {
-    i.loading = 'eager';
+    i.loading = 'eager'; /* lazy images on hidden slides would load too late */
     ['load', 'error'].forEach(e => i.addEventListener(e, later));
   });
   const makeImageSlide = (c, s) => {
@@ -97,7 +71,7 @@
     if (s.classList.contains('k-notitle')) s.classList.add('k-full');
   };
 
-  /* ---------- dark edge of an image: mean colour, or null if the edge is not dark ---------- */
+  /* ---------- mean colour of a dark image edge, otherwise null ---------- */
   const edges = new Map();
   const edge = i => {
     if (!i.complete || !i.naturalWidth) return null;
@@ -119,7 +93,7 @@
     return res;
   };
 
-  /* ---------- layout, repeated after every change of size ---------- */
+  /* ---------- layout, after every change of size ---------- */
   const layoutImages = (c, s) => {
     const w = c.clientWidth, h = c.clientHeight, g = +css('--kamcza-img-gap') || 0.06, row = c.firstChild;
     const all = [...c.querySelectorAll('img')], v = all.filter(i => !i.complete || i.naturalWidth);
@@ -144,7 +118,7 @@
     const b = c.getBoundingClientRect();
     return !rects(c).some(x => x.width && (x.right > b.right + 1 || x.bottom > b.bottom + 1));
   };
-  /* text + one image without explicit size: the image gets the remaining height; returns false if that is too little */
+  /* text + one image: the image gets the remaining height; false if less than a third of the slide */
   const fillImage = c => {
     const im = [...c.querySelectorAll('img')].filter(i => !sized(i)), i = im[0];
     im.forEach(x => { x.style.width = x.style.height = ''; });
@@ -179,6 +153,7 @@
   const later = () => { clearTimeout(timer); timer = setTimeout(fit, 100); };
 
   /* ---------- interwiki icons ---------- */
+  /* S5 does not load css.php, which contains them */
   const iwicons = () => {
     const base = document.getElementById('slideProj')?.getAttribute('href')?.split('lib/plugins/')[0];
     if (base == null || !document.querySelector('a.interwiki')) return;
@@ -203,6 +178,6 @@
     showHandout();
     fontScale(); fit();
     if (on()) iwicons();
-    document.getElementById('slideProj')?.addEventListener('load', () => fontScale()); /* back from the outline: the browser loads the theme CSS again */
+    document.getElementById('slideProj')?.addEventListener('load', () => fontScale()); /* theme CSS is reloaded after the outline */
   });
 })();

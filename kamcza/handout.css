@@ -1,5 +1,4 @@
-/* S5 theme kamcza – handout: all slides below each other, including the speaker notes (the S5 outline view, key T) and print.
-   S5 switches the theme off there, so kamcza-fit.js loads this file itself. */
+/* kamcza – handout (S5 outline view, key T) and print; loaded by kamcza-fit.js */
 @import url(pretty.css);
 
 body {margin: 1.5em 5%; font-size: 1em;}
@@ -7,7 +6,7 @@ body {margin: 1.5em 5%; font-size: 1em;}
 .slide h1 {margin-top: 1.6em; border-top: none;}
 .slide h1:empty {display: none;}
 .slide h1:empty + .slidecontent {margin-top: 2em;}
-/* Cancel the sizes computed for the screen; images with an explicit size keep it */
+/* Cancel sizes computed for the screen */
 .slide img:not([width]):not([height]):not(.icon) {width: auto !important; height: auto !important; max-height: 70vh;}
 .k-imgs {text-align: center;}
 .k-imgs img.mediacenter {display: inline-block;}
