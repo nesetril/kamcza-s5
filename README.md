@@ -4,6 +4,8 @@
 
 ## Installation
 
+Requires the [S5 plugin](https://www.dokuwiki.org/plugin:s5). The [Wrap plugin](https://www.dokuwiki.org/plugin:wrap) is optional; you need it only to force a dark background with `<wrap black>`.
+
 Copy the `kamcza/` folder to `lib/plugins/s5/ui/`. Append the contents of `kamcza/loader.js` (the loader) once to the end of `lib/plugins/s5/ui/default/slides.js`, because the S5 plugin loads JavaScript only from there. The loader then loads `kamcza-fit.js` only when a presentation uses the kamcza theme, so other themes are not affected. Finally, select the `kamcza` theme in the S5 section of Admin → Configuration Settings.
 
 Updating the plugin through the Extension Manager overwrites `slides.js`, so the loader has to be appended again afterwards.
