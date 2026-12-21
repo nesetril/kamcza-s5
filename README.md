@@ -1,12 +1,14 @@
 # kamcza – a theme for the DokuWiki S5 plugin
 
-`kamcza` is a slide show theme for the [S5 plugin](https://www.dokuwiki.org/plugin:s5) that **looks like the default DokuWiki template**. Slides keep the font, colours, headings, links, lists, tables and code blocks of the wiki page they come from, so the audience sees the same page, just split into screen-sized blocks. It was made for teaching directly from a wiki. Slides have no header or footer.
+`kamcza` is a slide show theme for the [S5 plugin](https://www.dokuwiki.org/plugin:s5) that **looks like the default DokuWiki template**. Slides keep the font, colours, headings, links, lists, tables and code blocks of the wiki page they come from, so the audience sees the same page, just split into screen-sized blocks. It was made for teaching directly from a wiki. Slides have no header or footer, and the handout and printed version have the same look.
 
 ## Installation
 
-Copy the `kamcza/` folder to `lib/plugins/s5/ui/`. Append the contents of `kamcza/zavadec-slides.js` (the loader) once to the end of `lib/plugins/s5/ui/default/slides.js`, because the S5 plugin loads JavaScript only from there. The loader then loads `kamcza-fit.js` only when a presentation uses the kamcza theme, so other themes are not affected. Finally, select the `kamcza` theme in the S5 section of Admin → Configuration Settings.
+Copy the `kamcza/` folder to `lib/plugins/s5/ui/`. Append the contents of `kamcza/loader.js` (the loader) once to the end of `lib/plugins/s5/ui/default/slides.js`, because the S5 plugin loads JavaScript only from there. The loader then loads `kamcza-fit.js` only when a presentation uses the kamcza theme, so other themes are not affected. Finally, select the `kamcza` theme in the S5 section of Admin → Configuration Settings.
 
 Updating the plugin through the Extension Manager overwrites `slides.js`, so the loader has to be appended again afterwards.
+
+To update the theme, replace the whole `kamcza/` folder and reload the presentation with Ctrl + F5. When updating from v18, you can delete the old `zavadec-slides.js`, which is now called `loader.js`. Its content has not changed, so there is no need to touch `slides.js`.
 
 ## Features
 
@@ -14,20 +16,43 @@ Updating the plugin through the Extension Manager overwrites `slides.js`, so the
 
 **Font size controlled by browser zoom** (Ctrl + wheel). The default size is derived from the window height and the `--kamcza-lines` variable in `pretty.css`. The original S5 font rescaling is disabled because it worked against the zoom.
 
-**Automatic layout.** A slide starts as one full-width column. If the content does not fit, it gets two columns, filled from the left. If it still does not fit, it goes back to one column with a scrollbar. The title slide never gets two columns. Speaker notes (below a `----` rule) are not shown and do not affect the layout.
+**Automatic layout.** A slide starts as one full-width column. If the content does not fit, it gets two columns, filled from the left. If it still does not fit, it goes back to one column with a scrollbar. The title slide, slides with a table and slides with a hidden heading never get two columns, because they look better undivided; if their content does not fit, they get a scrollbar. Speaker notes (below a `----` rule) are not shown and do not affect the layout.
 
-**Image slides.** On a slide that contains only images without an explicit size, the images are placed side by side, at equal height and as large as possible. If any of them is wider than 3:1, they are stacked instead. The gap is set by `--kamcza-img-gap` in `framing.css`. An empty heading (`===== =====`) makes the images fill the whole screen. On a slide with text and a single image without an explicit size, the image fills the remaining height if at least a third of the slide is left. Clicking an image on an image slide opens the file itself, not the DokuWiki detail page.
+**Image slides.** On a slide that contains only images without an explicit size, the images are placed side by side, at equal height and as large as possible. If any of them is wider than 3:1, they are stacked instead. The gap is set by `--kamcza-img-gap` in `framing.css`. On a slide with text and a single image without an explicit size, the image fills the remaining height if at least a third of the slide is left. Clicking an image on an image slide opens the file itself, not the DokuWiki detail page.
 
-**Dark background.** It is applied automatically when all images on an image slide have a dark edge (mean edge luminance below 60 and 80% of edge pixels below 85). To force it on any slide, put `<wrap black></wrap>` (Wrap plugin) anywhere on it. Text, links, lists, tables, code and quotes are recoloured to match.
+**Slides without a heading.** If the heading is empty (`===== =====`) or contains any of the characters ⛶ ⤢ 🗖 🖵, alone or with other text (e.g. `===== Map of Prague ⛶ =====`), it is hidden together with its rule. On an image slide, the images then fill the whole screen without margins. Any other content, such as text or a table, keeps its margins and is laid out as usual. Unlike an empty heading, a heading with one of these characters remains visible in the slide list and in the handout.
+
+**Dark background.** It is applied automatically when all images on an image slide have a dark edge (mean edge luminance below 60 and 80% of edge pixels below 85). To force it on any slide, put `<wrap black></wrap>` (Wrap plugin) anywhere on it. Text, links, lists, tables, code and quotes are recoloured to match. Wrap boxes keep their light background and dark text.
+
+**Handout and print.** The S5 outline view (key T), which also shows the speaker notes, and the printed version have the same look as the slides. Dark slides are shown on a white background there.
 
 ## Files
 
 - `slides.css` – theme entry point, imports the other stylesheets
 - `s5-core.css` – essential S5 core, do not edit
-- `framing.css` – slide layout, columns, image slides and dark slides
-- `pretty.css` – appearance (font, colours, headings, tables, Wrap boxes)
-- `kamcza-fit.js` – logic for layout, font size, images and dark background
-- `zavadec-slides.js` – loader to append to `ui/default/slides.js`
+- `framing.css` – slide layout, columns, image slides, dark slides and S5 controls
+- `pretty.css` – appearance of the content (font, colours, headings, tables, Wrap boxes), shared with the handout
+- `handout.css` – handout (outline view) and print
+- `kamcza-fit.js` – logic for layout, font size, images, dark background and loading of the handout style
+- `loader.js` – loader to append to `ui/default/slides.js`
+
+## Changelog
+
+### v20
+
+- A heading that contains ⛶ ⤢ 🗖 or 🖵 is hidden in the same way as an empty one
+- Hidden headings no longer leave a horizontal rule on slides with text or tables
+- Slides with a table or a hidden heading are never split into two columns
+- The handout and print have the look of the theme
+- Fixed: table cell alignment was ignored
+- Fixed: unreadable Wrap boxes on dark slides
+- Fixed: wrong font size and layout after returning from the outline to the slides
+- Fixed: a missing image could hide the other images on an image slide
+- `zavadec-slides.js` renamed to `loader.js`; code cleaned up
+
+### v18
+
+- First published version (v19 was only a test version)
 
 ## How it was made
 
