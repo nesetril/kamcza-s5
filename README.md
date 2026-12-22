@@ -2,7 +2,7 @@
 
 `kamcza` is a slide show theme for the [S5 plugin](https://www.dokuwiki.org/plugin:s5) that **looks like the default DokuWiki template**. Slides keep the font, colours, headings, links, lists, tables and code blocks of the wiki page they come from, so the audience sees the same page, just split into screen-sized blocks. It was made for teaching directly from a wiki. Slides have no header or footer, and the handout and printed version have the same look.
 
-| Text and table | Full-screen image (⛶ in the heading) | Dark image slide |
+| Text and table | Full-screen image<br>(⛶ in the heading) | Dark image slide |
 |---|---|---|
 | ![Slide with a table and text](screenshots/table.png) | ![Image slide filling the whole screen](screenshots/image.png) | ![Slide with a dark background taken from the image](screenshots/dark.png) |
 
