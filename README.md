@@ -14,7 +14,7 @@ Copy the `kamcza/` folder to `lib/plugins/s5/ui/`. Append the contents of `kamcz
 
 Updating the plugin through the Extension Manager overwrites `slides.js`, so the loader has to be appended again afterwards.
 
-To update the theme, replace the whole `kamcza/` folder and reload the presentation with Ctrl + F5. When updating from v18, you can delete the old `zavadec-slides.js`, which is now called `loader.js`. Its content has not changed, so there is no need to touch `slides.js`.
+To update the theme, replace the whole `kamcza/` folder and reload the presentation with Ctrl + F5. When updating from v20 or older, also replace the loader block at the end of `slides.js` with the new `loader.js` (do not append it a second time). From v18, you can delete the old `zavadec-slides.js`, which is now called `loader.js`.
 
 ## Limitations
 
