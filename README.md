@@ -50,9 +50,10 @@ To update the theme, replace the whole `kamcza/` folder and reload the presentat
 
 ## Changelog
 
-### Unreleased
+### v21
 
 - The loader accepts only safe characters in the theme URL, so it no longer relies on the S5 plugin to clean it
+- Shorter code comments; the README lists dependencies and limitations and shows screenshots
 
 ### v20
 
