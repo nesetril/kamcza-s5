@@ -10,7 +10,7 @@
 
 ## Installation
 
-Requires the [S5 plugin](https://www.dokuwiki.org/plugin:s5). The [Wrap plugin](https://www.dokuwiki.org/plugin:wrap) is optional. If it is installed, its styles work on slides too.
+Requires the [S5 plugin](https://www.dokuwiki.org/plugin:s5). The [Wrap plugin](https://www.dokuwiki.org/plugin:wrap) is optional. If it is installed, its styles work on slides too. Tested with DokuWiki 2026-07-14d “Mort”, the S5 plugin 2026-03-08 and the Wrap plugin 2026-06-02.
 
 Copy the `kamcza/` folder to `lib/plugins/s5/ui/`. Append the contents of `kamcza/loader.js` (the loader) once to the end of `lib/plugins/s5/ui/default/slides.js`, because the S5 plugin loads JavaScript only from there. The loader then loads `kamcza-fit.js` only when a presentation uses the kamcza theme, so other themes are not affected. Finally, select the `kamcza` theme in the S5 section of Admin → Configuration Settings, or use it only on some pages (see Usage).
 
@@ -70,7 +70,7 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 ### Unreleased
 
-- README: Usage section with keyboard shortcuts, choosing the theme for one page only
+- README: Usage section with keyboard shortcuts, choosing the theme for one page only, tested versions
 
 ### v24
 
