@@ -21,8 +21,8 @@ body {--kamcza-img-gap: 0.06;}
 .k-imgs a, .k-imgs img {display: block; flex: none;}
 .slide > .slidecontent .k-imgs img {max-width: none; max-height: none; margin: 0; object-fit: contain;}
 /* Hidden heading: empty or with ⛶ ⤢ 🗖 🖵 */
-.slide.k-notitle {grid-template-rows: minmax(0, 1fr);}
-.slide.k-notitle > h1 {display: none;}
+.slide.k-nohead {grid-template-rows: minmax(0, 1fr);}
+.slide.k-nohead > h1 {display: none;}
 /* Image slide with a hidden heading: no margins */
 .slide.k-full {padding: 0;}
 /* Dark slide: images with dark edges, or <wrap black></wrap>; light colours are in pretty.css */

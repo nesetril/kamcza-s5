@@ -1,6 +1,6 @@
 # kamcza – a theme for the DokuWiki S5 plugin
 
-`kamcza` is a slide show theme for the [S5 plugin](https://www.dokuwiki.org/plugin:s5) that **looks like the default DokuWiki template**. Slides look like a wiki page in the default template, with the same font, colours, headings, links, lists, tables and code blocks, so the audience sees the same page, just split into screen-sized blocks. It was made for teaching directly from a wiki. Slides have no header or footer, and the handout and printed version have the same look.
+`kamcza` is a slideshow theme for the [S5 plugin](https://www.dokuwiki.org/plugin:s5) that **looks like the default DokuWiki template**. Slides look like a wiki page in the default template, with the same font, colours, headings, links, lists, tables and code blocks, so the audience sees the same page, just split into screen-sized blocks. It was made for teaching directly from a wiki. Slides have no header or footer, and the handout and printed version have the same look.
 
 | Text and table | Two columns, chosen automatically |
 |---|---|
@@ -29,9 +29,9 @@ Put `~~SLIDESHOW~~` on a wiki page, and the S5 plugin adds a slideshow icon to i
 
 ## Updating
 
-Replace the whole `kamcza/` folder and reload the presentation with Ctrl + F5. When updating from v20 or older, also replace the loader block at the end of `slides.js` with the new `loader.js` (do not append it a second time). From v18, you can delete the old `zavadec-slides.js`, which is now called `loader.js`.
+Replace the whole `kamcza/` folder and reload the presentation with Ctrl + F5. When updating from v20 or older, also replace the loader block at the end of `slides.js` with the new `loader.js` (do not append it a second time). When updating from v18, you can delete the old `zavadec-slides.js`, which is now called `loader.js`.
 
-Your own changes in the theme files, such as colours or `--kamcza-lines`, are overwritten as well, so note them and make them again after the update.
+Your own changes in the theme files, such as colours or `--kamcza-lines`, are overwritten as well, so note them and reapply them after the update.
 
 Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so the loader has to be appended again afterwards.
 
@@ -70,6 +70,7 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 ### Unreleased
 
+- Code: internal class `k-notitle` renamed to `k-nohead`, matching the term “hidden heading”
 - README: Usage section with keyboard shortcuts, choosing the theme for one page only, tested versions
 
 ### v24
@@ -113,7 +114,7 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 ## How it was made
 
-The code was written by Claude (Anthropic's AI assistant) to the specification of Kamil Nešetřil, who uses DokuWiki for teaching. You could call it vibe coding, but not the kind where the first output is accepted. The theme went through 18 versions before it was first published here. The author tested it intensively on his own wiki pages, reported what did not work, and discussed the trade-offs before changes were made. Many of the rules above, such as the order of layouts or the dark background detection, come from that process.
+The code was written by Claude (Anthropic's AI assistant) to the specification of Kamil Nešetřil, who uses DokuWiki for teaching. You could call it vibe coding, but not the kind where the first output is accepted. The theme went through 18 versions before it was first published here. The author tested it thoroughly on his own wiki pages, reported what did not work, and discussed the trade-offs before changes were made. Many of the rules above, such as the order of layouts or the dark background detection, come from that process.
 
 It has been tuned to one wiki and its content, so other setups may reveal problems that have not come up yet. Bug reports are welcome in Issues.
 

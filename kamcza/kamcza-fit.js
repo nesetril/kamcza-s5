@@ -1,4 +1,3 @@
-
 /* kamcza – starts S5 early; font size, slide layout, dark background, handout, and Wrap and interwiki styles from the wiki;
    loaded by loader.js. Rules are described in README.md. */
 ;(() => {
@@ -56,7 +55,7 @@
   const noHeading = /[\u{26F6}\u{2922}\u{1F5D6}\u{1F5B5}]/u; /* ⛶ ⤢ 🗖 🖵 */
   const hideHeading = (c, s) => {
     const h = c.previousElementSibling?.textContent.trim();
-    if (!h || noHeading.test(h)) s.classList.add('k-notitle');
+    if (!h || noHeading.test(h)) s.classList.add('k-nohead');
   };
   const watchImages = c => c.querySelectorAll('img').forEach(i => {
     i.loading = 'eager'; /* lazy images on hidden slides would load too late */
@@ -75,7 +74,7 @@
     });
     c.replaceChildren(row);
     c.classList.add('k-imgslide');
-    if (s.classList.contains('k-notitle')) s.classList.add('k-full');
+    if (s.classList.contains('k-nohead')) s.classList.add('k-full');
   };
 
   /* ---------- mean colour of a dark image edge, otherwise null ---------- */
@@ -142,7 +141,7 @@
     i.style.width = i.style.height = '';
     return false;
   };
-  const mayHaveTwoColumns = (c, s) => s.id != 'slide0' && !s.classList.contains('k-notitle') && !c.querySelector('table');
+  const mayHaveTwoColumns = (c, s) => s.id != 'slide0' && !s.classList.contains('k-nohead') && !c.querySelector('table');
   const layoutText = (c, s) => {
     c.classList.remove('k-two', 'k-scroll', 'k-fill');
     if (fillImage(c) || fits(c)) return;
