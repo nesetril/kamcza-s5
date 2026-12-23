@@ -84,3 +84,7 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 The code was written by Claude (Anthropic's AI assistant) to the specification of Kamil Nešetřil, who uses DokuWiki for teaching. You could call it vibe coding, but not the kind where the first output is accepted. The theme went through 18 versions before it was first published here. The author tested it intensively on his own wiki pages, reported what did not work, and discussed the trade-offs before changes were made. Many of the rules above, such as the order of layouts or the dark background detection, come from that process.
 
 It has been tuned to one wiki and its content, so other setups may reveal problems that have not come up yet. Bug reports are welcome in Issues.
+
+## License
+
+GPL 2, the same as DokuWiki, the S5 plugin and the Wrap plugin; see [LICENSE](LICENSE). `s5-core.css` comes from [S5](https://meyerweb.com/eric/tools/s5/) by Eric Meyer, which is in the public domain.
