@@ -20,7 +20,6 @@ To update the theme, replace the whole `kamcza/` folder and reload the presentat
 
 - **The look is fixed.** Fonts and colours are written in `pretty.css` and are not read from your wiki. If you use another DokuWiki template or have changed its colours, the slides will still look like the default template. You can adjust the colours at the beginning of `pretty.css`; the colours of dark slides are in `framing.css`.
 - **The folder must be named `kamcza`**, otherwise the loader does not run the script.
-- Other S5 themes are not affected and you can switch between them as usual.
 
 ## Features
 
