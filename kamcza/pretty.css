@@ -1,4 +1,5 @@
-/* kamcza – look of the default DokuWiki template, shared by slides and handout */
+/* kamcza – look of the default DokuWiki template, shared by slides and handout;
+   plus a few rules from the author's userstyle.css: no external link icons, wrap_obr, wrap_tabulka, wrap_ola */
 
 /* ---------- colours ---------- */
 /* Light: the default; Wrap elements with a light background keep it on dark slides */

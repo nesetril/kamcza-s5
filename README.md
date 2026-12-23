@@ -1,6 +1,6 @@
 # kamcza – a theme for the DokuWiki S5 plugin
 
-`kamcza` is a slide show theme for the [S5 plugin](https://www.dokuwiki.org/plugin:s5) that **looks like the default DokuWiki template**. Slides keep the font, colours, headings, links, lists, tables and code blocks of the wiki page they come from, so the audience sees the same page, just split into screen-sized blocks. It was made for teaching directly from a wiki. Slides have no header or footer, and the handout and printed version have the same look.
+`kamcza` is a slide show theme for the [S5 plugin](https://www.dokuwiki.org/plugin:s5) that **looks like the default DokuWiki template**. Slides look like a wiki page in the default template, with the same font, colours, headings, links, lists, tables and code blocks, so the audience sees the same page, just split into screen-sized blocks. It was made for teaching directly from a wiki. Slides have no header or footer, and the handout and printed version have the same look.
 
 | Text and table | Two columns, chosen automatically |
 |---|---|
@@ -34,11 +34,11 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 **Font size.** It is controlled by browser zoom (Ctrl + wheel). The default size is derived from the window height and the `--kamcza-lines` variable in `pretty.css`. It says how many lines of text fit the screen height, so a higher number means smaller text. The original S5 font rescaling is disabled because it cancelled out the browser zoom.
 
-**Handout and print.** The S5 outline view (key T), which also shows the text below `----` rules, and the printed version have the same look as the slides. Dark slides are shown on a white background there.
+**Handout and print.** The S5 outline view (key T), which also shows the text below `----` rules, and the printed version have the same look as the slides. Key T opens the handout at the current slide. Dark slides are shown on a white background there.
 
 ## Limitations
 
-- **The look is fixed.** Fonts and colours are written in `pretty.css` and are not read from your wiki. If you use another DokuWiki template or have changed its colours, the slides will still look like the default template. You can adjust the colours at the beginning of `pretty.css`; the colours of dark slides are in `framing.css`.
+- **The look is fixed.** Fonts and colours are written in `pretty.css` and are not read from your wiki; only Wrap styles and interwiki icons are. If you use another DokuWiki template or have changed its colours, the slides will still look like the default template. You can adjust the colours at the beginning of `pretty.css`; the colours of dark slides are in `framing.css`.
 - **The folder must be named `kamcza`**, otherwise the loader does not run the script.
 
 ## Files
@@ -52,6 +52,12 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 - `loader.js` – loader to append to `ui/default/slides.js`
 
 ## Changelog
+
+### v24
+
+- Fixed: Wrap styles were not loaded on a page with only inline `<wrap>` elements, such as highlighted text
+- On an image slide, a click opens the image only if its address is a plain web address
+- README and code comments made consistent with the current behaviour
 
 ### v23
 

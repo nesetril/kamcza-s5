@@ -1,5 +1,6 @@
 
-/* kamcza – font size, slide layout, dark background and handout; loaded by loader.js. Rules are described in README.md. */
+/* kamcza – starts S5 early; font size, slide layout, dark background, handout, and Wrap and interwiki styles from the wiki;
+   loaded by loader.js. Rules are described in README.md. */
 ;(() => {
   const css = n => document.body && getComputedStyle(document.body).getPropertyValue(n).trim();
   const on = () => css('--kamcza-fit');
@@ -68,7 +69,8 @@
     row.className = 'k-imgs';
     im.forEach(i => {
       const a = i.closest('a');
-      if (a) { a.href = i.getAttribute('src'); a.addEventListener('click', e => e.stopPropagation()); }
+      const src = i.getAttribute('src');
+      if (a && /^(https?:\/\/|\/)/i.test(src)) { a.href = src; a.addEventListener('click', e => e.stopPropagation()); } /* only plain web addresses */
       row.append(a || i);
     });
     c.replaceChildren(row);
@@ -160,7 +162,7 @@
   /* ---------- interwiki icons and Wrap plugin: S5 does not load css.php, which contains them ---------- */
   const wikiStyles = () => {
     const base = document.getElementById('slideProj')?.getAttribute('href')?.split('lib/plugins/')[0];
-    if (base == null || !document.querySelector('a.interwiki, .plugin_wrap')) return;
+    if (base == null || !document.querySelector('a.interwiki, [class*="wrap_"]')) return; /* inline <wrap> has no plugin_wrap class */
     document.querySelector('.presentation').classList.add('dokuwiki'); /* wiki rules are scoped to .dokuwiki, the page content */
     fetch(base + 'lib/exe/css.php').then(r => r.text()).then(t => {
       const sh = new CSSStyleSheet(), wrap = /\.wrap_\w/, icon = /^(\.dokuwiki\s+)?(a\.(interwiki|iw_[\w-]+))$/;
