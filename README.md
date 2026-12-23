@@ -53,6 +53,11 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 ## Changelog
 
+### v23
+
+- Key T opens the handout at the current slide
+- Fixed: wrong font size at the start of the presentation in v22
+
 ### v22
 
 - All Wrap plugin styles (all box types, highlighting, columns, alignment) are taken from the wiki, like interwiki icons

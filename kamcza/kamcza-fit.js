@@ -29,7 +29,12 @@
   handout.media = 'screen, print'; /* S5 shows the outline until the presentation starts */
   handout.href = document.getElementById('slideProj').href.replace(/slides\.css$/, 'handout.css');
   document.head.append(handout);
-  toggle = () => { s5toggle(); showHandout(); };
+  toggle = () => {
+    s5toggle();
+    showHandout();
+    /* the handout opens at the current slide */
+    if (!s5mode) requestAnimationFrame(() => snum ? document.getElementById('slide' + snum)?.scrollIntoView() : scrollTo(0, 0));
+  };
 
   /* ---------- slide preparation, once (c = div.slidecontent, s = div.slide) ---------- */
   /* DokuWiki puts content after a subheading outside div.slidecontent */
@@ -182,6 +187,7 @@
     window.onload = null;
     startup();
     showHandout();
+    fontScale(); /* S5 calls it before it switches to the slide CSS */
     fit();
     wikiStyles();
     document.getElementById('slideProj')?.addEventListener('load', () => fontScale()); /* theme CSS is reloaded after the outline */
