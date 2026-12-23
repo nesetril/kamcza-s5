@@ -20,9 +20,9 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 ## Features
 
-**Look of the default template.** The theme uses Arial and the colours of the default template. It also styles Wrap plugin boxes, whose CSS S5 does not load. Interwiki link icons are taken from `lib/exe/css.php`, including any changes made in `conf/userstyle.css`. To scale them with the text, add `.dokuwiki a.interwiki {background-size: 1em; padding-left: 1.2em;}` there.
+**Look of the default template.** The theme uses Arial and the colours of the default template. It also styles Wrap plugin boxes, whose CSS S5 does not load. Interwiki link icons are taken from the wiki itself, including your own icons.
 
-**Font size controlled by browser zoom** (Ctrl + wheel). The default size is derived from the window height and the `--kamcza-lines` variable in `pretty.css`. It says how many lines of text fit the screen height, so a higher number means smaller text. The original S5 font rescaling is disabled because it worked against the zoom.
+**Font size controlled by browser zoom** (Ctrl + wheel). The default size is derived from the window height and the `--kamcza-lines` variable in `pretty.css`. It says how many lines of text fit the screen height, so a higher number means smaller text. The original S5 font rescaling is disabled because it cancelled out the browser zoom.
 
 **Automatic layout.** A slide starts as one full-width column. If the content does not fit, it gets two columns, filled from the left. If it still does not fit, it goes back to one column with a scrollbar. The title slide, slides with a table and slides with a hidden heading never get two columns, because they look better undivided; if their content does not fit, they get a scrollbar. Speaker notes (below a `----` rule) are not shown and do not affect the layout.
 
@@ -30,7 +30,7 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 **Slides without a heading.** If the heading is empty (`===== =====`) or contains any of the characters ⛶ ⤢ 🗖 🖵, alone or with other text (e.g. `===== Map of Prague ⛶ =====`), it is hidden together with its rule. On an image slide, the images then fill the whole screen without margins. Any other content, such as text or a table, keeps its margins and is laid out as usual. Unlike an empty heading, a heading with one of these characters remains visible in the slide list and in the handout.
 
-**Dark background.** It is applied automatically when all images on an image slide have a dark edge (mean edge luminance below 60 and 80% of edge pixels below 85). The slide takes the colour of the image edges. To force it on any slide, put `<wrap black></wrap>` (Wrap plugin) anywhere on it; `<WRAP black>…</WRAP>` around the content works too. Text, links, lists, tables, code and quotes are recoloured to match. Wrap boxes keep their light background and dark text.
+**Dark background.** It is applied automatically when all images on an image slide have a dark edge, and the slide takes the colour of the edges. To force it on any slide, put `<wrap black></wrap>` (Wrap plugin) anywhere on it; `<WRAP black>…</WRAP>` around the content works too. Text, links, lists, tables, code and quotes are recoloured to match. Wrap boxes keep their light background and dark text.
 
 **Handout and print.** The S5 outline view (key T), which also shows the speaker notes, and the printed version have the same look as the slides. Dark slides are shown on a white background there.
 
