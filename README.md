@@ -68,16 +68,14 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 ## Changelog
 
-### Unreleased
-
-- Code: internal class `k-notitle` renamed to `k-nohead`, matching the term “hidden heading”
-- README: Usage section with keyboard shortcuts, choosing the theme for one page only, tested versions
-
 ### v24
 
+- Slide numbers can be typed on the numeric keypad and on keyboards where digits need Shift, such as Czech
 - Fixed: Wrap styles were not loaded on a page with only inline `<wrap>` elements, such as highlighted text
 - On an image slide, a click opens the image only if its address is a plain web address
+- Code: internal class `k-notitle` renamed to `k-nohead`, matching the term “hidden heading”
 - README and code comments made consistent with the current behaviour
+- README: Usage section with keyboard shortcuts, choosing the theme for one page only, tested versions
 
 ### v23
 

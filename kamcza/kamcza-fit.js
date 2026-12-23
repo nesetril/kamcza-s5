@@ -187,6 +187,15 @@
     /* start S5 now, not after all images have loaded; images are laid out as they arrive */
     window.onload = null;
     startup();
+    /* S5 reads slide numbers only from the digit keys of an English keyboard: take any digit key
+       (also with Shift, as on Czech keyboards, or on the numeric keypad), and let modifier keys keep the number */
+    const s5keys = document.onkeyup;
+    document.onkeyup = e => {
+      const d = e.code?.match(/^(Digit|Numpad)(\d)$/);
+      if (d) return s5keys({which: 48 + +d[2], target: e.target});
+      if (/^(Shift|Control|Alt|AltGraph|Meta|NumLock)$/.test(e.key)) return false;
+      return s5keys(e);
+    };
     showHandout();
     fontScale(); /* S5 calls it before it switches to the slide CSS */
     fit();
