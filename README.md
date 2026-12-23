@@ -12,11 +12,26 @@
 
 Requires the [S5 plugin](https://www.dokuwiki.org/plugin:s5). The [Wrap plugin](https://www.dokuwiki.org/plugin:wrap) is optional. If it is installed, its styles work on slides too.
 
-Copy the `kamcza/` folder to `lib/plugins/s5/ui/`. Append the contents of `kamcza/loader.js` (the loader) once to the end of `lib/plugins/s5/ui/default/slides.js`, because the S5 plugin loads JavaScript only from there. The loader then loads `kamcza-fit.js` only when a presentation uses the kamcza theme, so other themes are not affected. Finally, select the `kamcza` theme in the S5 section of Admin → Configuration Settings.
+Copy the `kamcza/` folder to `lib/plugins/s5/ui/`. Append the contents of `kamcza/loader.js` (the loader) once to the end of `lib/plugins/s5/ui/default/slides.js`, because the S5 plugin loads JavaScript only from there. The loader then loads `kamcza-fit.js` only when a presentation uses the kamcza theme, so other themes are not affected. Finally, select the `kamcza` theme in the S5 section of Admin → Configuration Settings, or use it only on some pages (see Usage).
+
+## Usage
+
+Put `~~SLIDESHOW~~` on a wiki page, and the S5 plugin adds a slideshow icon to it; `~~SLIDESHOW kamcza~~` uses this theme for that page only. The first level 1 heading (`======`) is the title slide, each level 2 heading (`=====`) starts a new slide, and text below a `----` rule is shown only in the handout.
+
+- Next slide: →, ↓, Space, Page Down or a click
+- Previous slide: ←, ↑ or Page Up
+- First or last slide: Home or End
+- Go to a slide: type its number and press Enter
+- Handout: T, and T again to return
+- Navigation controls in the bottom right corner: C, or point at the corner
+- Text size: Ctrl + wheel, or Ctrl + plus or minus
+- Full screen: F11
 
 ## Updating
 
 Replace the whole `kamcza/` folder and reload the presentation with Ctrl + F5. When updating from v20 or older, also replace the loader block at the end of `slides.js` with the new `loader.js` (do not append it a second time). From v18, you can delete the old `zavadec-slides.js`, which is now called `loader.js`.
+
+Your own changes in the theme files, such as colours or `--kamcza-lines`, are overwritten as well, so note them and make them again after the update.
 
 Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so the loader has to be appended again afterwards.
 
@@ -52,6 +67,10 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 - `loader.js` – loader to append to `ui/default/slides.js`
 
 ## Changelog
+
+### Unreleased
+
+- README: Usage section with keyboard shortcuts, choosing the theme for one page only
 
 ### v24
 
