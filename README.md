@@ -28,13 +28,13 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 **Hidden heading.** If the heading is empty (`===== =====`) or contains any of the characters ⛶ ⤢ 🗖 🖵, alone or with other text (e.g. `===== Map of Prague ⛶ =====`), it is hidden together with its rule. On an image slide, the images then fill the whole screen without margins. Any other content, such as text or a table, keeps its margins and is laid out as usual. Unlike an empty heading, a heading with one of these characters remains visible in the slide list and in the handout.
 
-**Automatic layout.** A slide starts as one full-width column. If the content does not fit, it gets two columns, filled from the left. If it still does not fit, it goes back to one column with a scrollbar. The title slide, slides with a table and slides with a hidden heading never get two columns, because they look better undivided; if their content does not fit, they get a scrollbar. Speaker notes (below a `----` rule) are not shown and do not affect the layout.
+**Automatic layout.** A slide starts as one full-width column. If the content does not fit, it gets two columns, filled from the left. If it still does not fit, it goes back to one column with a scrollbar. The title slide, slides with a table and slides with a hidden heading never get two columns, because they look better undivided; if their content does not fit, they get a scrollbar. Text below a `----` rule is shown only in the handout and does not affect the layout.
 
 **Dark background.** It is applied automatically when all images on an image slide have a dark edge, and the slide takes the colour of the edges. To force it on any slide, put `<wrap black></wrap>` (Wrap plugin) anywhere on it; `<WRAP black>…</WRAP>` around the content works too. Text, links, lists, tables, code and quotes are recoloured to match. Light Wrap boxes keep their background and dark text.
 
 **Font size.** It is controlled by browser zoom (Ctrl + wheel). The default size is derived from the window height and the `--kamcza-lines` variable in `pretty.css`. It says how many lines of text fit the screen height, so a higher number means smaller text. The original S5 font rescaling is disabled because it cancelled out the browser zoom.
 
-**Handout and print.** The S5 outline view (key T), which also shows the speaker notes, and the printed version have the same look as the slides. Dark slides are shown on a white background there.
+**Handout and print.** The S5 outline view (key T), which also shows the text below `----` rules, and the printed version have the same look as the slides. Dark slides are shown on a white background there.
 
 ## Limitations
 
