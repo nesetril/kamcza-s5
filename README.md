@@ -12,14 +12,11 @@ Requires the [S5 plugin](https://www.dokuwiki.org/plugin:s5). The [Wrap plugin](
 
 Copy the `kamcza/` folder to `lib/plugins/s5/ui/`. Append the contents of `kamcza/loader.js` (the loader) once to the end of `lib/plugins/s5/ui/default/slides.js`, because the S5 plugin loads JavaScript only from there. The loader then loads `kamcza-fit.js` only when a presentation uses the kamcza theme, so other themes are not affected. Finally, select the `kamcza` theme in the S5 section of Admin → Configuration Settings.
 
-Updating the plugin through the Extension Manager overwrites `slides.js`, so the loader has to be appended again afterwards.
+## Updating
 
-To update the theme, replace the whole `kamcza/` folder and reload the presentation with Ctrl + F5. When updating from v20 or older, also replace the loader block at the end of `slides.js` with the new `loader.js` (do not append it a second time). From v18, you can delete the old `zavadec-slides.js`, which is now called `loader.js`.
+Replace the whole `kamcza/` folder and reload the presentation with Ctrl + F5. When updating from v20 or older, also replace the loader block at the end of `slides.js` with the new `loader.js` (do not append it a second time). From v18, you can delete the old `zavadec-slides.js`, which is now called `loader.js`.
 
-## Limitations
-
-- **The look is fixed.** Fonts and colours are written in `pretty.css` and are not read from your wiki. If you use another DokuWiki template or have changed its colours, the slides will still look like the default template. You can adjust the colours at the beginning of `pretty.css`; the colours of dark slides are in `framing.css`.
-- **The folder must be named `kamcza`**, otherwise the loader does not run the script.
+Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so the loader has to be appended again afterwards.
 
 ## Features
 
@@ -36,6 +33,11 @@ To update the theme, replace the whole `kamcza/` folder and reload the presentat
 **Dark background.** It is applied automatically when all images on an image slide have a dark edge (mean edge luminance below 60 and 80% of edge pixels below 85). The slide takes the colour of the image edges. To force it on any slide, put `<wrap black></wrap>` (Wrap plugin) anywhere on it; `<WRAP black>…</WRAP>` around the content works too. Text, links, lists, tables, code and quotes are recoloured to match. Wrap boxes keep their light background and dark text.
 
 **Handout and print.** The S5 outline view (key T), which also shows the speaker notes, and the printed version have the same look as the slides. Dark slides are shown on a white background there.
+
+## Limitations
+
+- **The look is fixed.** Fonts and colours are written in `pretty.css` and are not read from your wiki. If you use another DokuWiki template or have changed its colours, the slides will still look like the default template. You can adjust the colours at the beginning of `pretty.css`; the colours of dark slides are in `framing.css`.
+- **The folder must be named `kamcza`**, otherwise the loader does not run the script.
 
 ## Files
 
