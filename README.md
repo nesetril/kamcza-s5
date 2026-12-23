@@ -53,10 +53,12 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 ## Changelog
 
-### Unreleased
+### v22
 
 - All Wrap plugin styles (all box types, highlighting, columns, alignment) are taken from the wiki, like interwiki icons
 - The presentation starts as soon as the page is loaded; images are added as they arrive, so the handout is no longer shown while they download
+- GPL 2 license
+- README: two-column screenshot, separate Updating section, clearer wording
 
 ### v21
 
