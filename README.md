@@ -2,13 +2,15 @@
 
 `kamcza` is a slide show theme for the [S5 plugin](https://www.dokuwiki.org/plugin:s5) that **looks like the default DokuWiki template**. Slides keep the font, colours, headings, links, lists, tables and code blocks of the wiki page they come from, so the audience sees the same page, just split into screen-sized blocks. It was made for teaching directly from a wiki. Slides have no header or footer, and the handout and printed version have the same look.
 
-| Text and table | Full-screen image<br>(⛶ in the heading) | Dark image slide |
-|---|---|---|
-| ![Slide with a table and text](screenshots/table.png) | ![Image slide filling the whole screen](screenshots/image.png) | ![Slide with a dark background taken from the image](screenshots/dark.png) |
+| Text and table | Two columns, chosen automatically |
+|---|---|
+| ![Slide with a table and text](screenshots/table.png) | ![Long list split into two columns](screenshots/columns.png) |
+| **Full-screen image (⛶ in the heading)** | **Dark image slide** |
+| ![Image slide filling the whole screen](screenshots/image.png) | ![Slide with a dark background taken from the image](screenshots/dark.png) |
 
 ## Installation
 
-Requires the [S5 plugin](https://www.dokuwiki.org/plugin:s5). The [Wrap plugin](https://www.dokuwiki.org/plugin:wrap) is optional; you need it only to force a dark background with `<wrap black>`.
+Requires the [S5 plugin](https://www.dokuwiki.org/plugin:s5). The [Wrap plugin](https://www.dokuwiki.org/plugin:wrap) is optional. If it is installed, its styles work on slides too.
 
 Copy the `kamcza/` folder to `lib/plugins/s5/ui/`. Append the contents of `kamcza/loader.js` (the loader) once to the end of `lib/plugins/s5/ui/default/slides.js`, because the S5 plugin loads JavaScript only from there. The loader then loads `kamcza-fit.js` only when a presentation uses the kamcza theme, so other themes are not affected. Finally, select the `kamcza` theme in the S5 section of Admin → Configuration Settings.
 
@@ -20,17 +22,17 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 ## Features
 
-**Look of the default template.** The theme uses Arial and the colours of the default template. It also styles Wrap plugin boxes, whose CSS S5 does not load. Interwiki link icons are taken from the wiki itself, including your own icons.
+**Look of the default template.** The theme uses Arial and the colours of the default template. Wrap plugin styles and interwiki link icons are taken from the wiki itself, so boxes, columns and icons look as they do on the wiki, including your own changes.
 
-**Image slides.** On a slide that contains only images without an explicit size, the images are placed side by side, at equal height and as large as possible. If any of them is wider than 3:1, they are stacked instead. The gap is set by `--kamcza-img-gap` in `framing.css`. On a slide with text and a single image without an explicit size, the image fills the remaining height if at least a third of the slide is left. Clicking an image on an image slide opens the file itself, not the DokuWiki detail page.
+**Image slides.** A slide that contains only images without an explicit size (such as `{{map.png?400}}`) is an image slide: its images are placed side by side, at equal height and as large as possible. If any of them is wider than 3:1, they are stacked instead. The gap is set by `--kamcza-img-gap` in `framing.css`. Clicking an image on an image slide opens the file itself, not the DokuWiki detail page. On a slide with text and a single image without an explicit size, the image fills the remaining height if at least a third of the slide is left.
 
 **Hidden heading.** If the heading is empty (`===== =====`) or contains any of the characters ⛶ ⤢ 🗖 🖵, alone or with other text (e.g. `===== Map of Prague ⛶ =====`), it is hidden together with its rule. On an image slide, the images then fill the whole screen without margins. Any other content, such as text or a table, keeps its margins and is laid out as usual. Unlike an empty heading, a heading with one of these characters remains visible in the slide list and in the handout.
 
 **Automatic layout.** A slide starts as one full-width column. If the content does not fit, it gets two columns, filled from the left. If it still does not fit, it goes back to one column with a scrollbar. The title slide, slides with a table and slides with a hidden heading never get two columns, because they look better undivided; if their content does not fit, they get a scrollbar. Speaker notes (below a `----` rule) are not shown and do not affect the layout.
 
-**Dark background.** It is applied automatically when all images on an image slide have a dark edge, and the slide takes the colour of the edges. To force it on any slide, put `<wrap black></wrap>` (Wrap plugin) anywhere on it; `<WRAP black>…</WRAP>` around the content works too. Text, links, lists, tables, code and quotes are recoloured to match. Wrap boxes keep their light background and dark text.
+**Dark background.** It is applied automatically when all images on an image slide have a dark edge, and the slide takes the colour of the edges. To force it on any slide, put `<wrap black></wrap>` (Wrap plugin) anywhere on it; `<WRAP black>…</WRAP>` around the content works too. Text, links, lists, tables, code and quotes are recoloured to match. Light Wrap boxes keep their background and dark text.
 
-**Font size controlled by browser zoom** (Ctrl + wheel). The default size is derived from the window height and the `--kamcza-lines` variable in `pretty.css`. It says how many lines of text fit the screen height, so a higher number means smaller text. The original S5 font rescaling is disabled because it cancelled out the browser zoom.
+**Font size.** It is controlled by browser zoom (Ctrl + wheel). The default size is derived from the window height and the `--kamcza-lines` variable in `pretty.css`. It says how many lines of text fit the screen height, so a higher number means smaller text. The original S5 font rescaling is disabled because it cancelled out the browser zoom.
 
 **Handout and print.** The S5 outline view (key T), which also shows the speaker notes, and the printed version have the same look as the slides. Dark slides are shown on a white background there.
 
@@ -44,12 +46,17 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 - `slides.css` – theme entry point, imports the other stylesheets
 - `s5-core.css` – essential S5 core, do not edit
 - `framing.css` – slide layout, columns, image slides, dark slides and S5 controls
-- `pretty.css` – appearance of the content (font, colours, headings, tables, Wrap boxes), shared with the handout
+- `pretty.css` – appearance of the content (font, colours, headings, tables), shared with the handout
 - `handout.css` – handout (outline view) and print
-- `kamcza-fit.js` – logic for layout, font size, images, dark background and loading of the handout style
+- `kamcza-fit.js` – logic for layout, font size, images, dark background, handout style, and Wrap and interwiki styles from the wiki
 - `loader.js` – loader to append to `ui/default/slides.js`
 
 ## Changelog
+
+### Unreleased
+
+- All Wrap plugin styles (all box types, highlighting, columns, alignment) are taken from the wiki, like interwiki icons
+- The presentation starts as soon as the page is loaded; images are added as they arrive, so the handout is no longer shown while they download
 
 ### v21
 
@@ -74,6 +81,6 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 ## How it was made
 
-The code was written by Claude (Anthropic's AI assistant) to the specification of Kamil Nešetřil, who uses DokuWiki for teaching. You could call it vibe coding, but not the kind where the first output is accepted. The theme went through 18 versions before it was published here. The author tested it intensively on his own wiki pages, reported what did not work, and discussed the trade-offs before changes were made. Many of the rules above, such as the order of layouts or the dark background detection, come from that process.
+The code was written by Claude (Anthropic's AI assistant) to the specification of Kamil Nešetřil, who uses DokuWiki for teaching. You could call it vibe coding, but not the kind where the first output is accepted. The theme went through 18 versions before it was first published here. The author tested it intensively on his own wiki pages, reported what did not work, and discussed the trade-offs before changes were made. Many of the rules above, such as the order of layouts or the dark background detection, come from that process.
 
 It has been tuned to one wiki and its content, so other setups may reveal problems that have not come up yet. Bug reports are welcome in Issues.

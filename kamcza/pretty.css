@@ -1,8 +1,8 @@
 /* kamcza – look of the default DokuWiki template, shared by slides and handout */
 
 /* ---------- colours ---------- */
-/* Light; Wrap boxes stay light on dark slides too */
-body, .slide .wrap_box, .slide .wrap_info, .slide .wrap_tip, .slide .wrap_important, .slide .wrap_alert {
+/* Light: the default; Wrap elements with a light background keep it on dark slides */
+body, .slide.k-dark :is(.wrap_box, .wrap_info, .wrap_tip, .wrap_important, .wrap_alert, .wrap_help, .wrap_todo, .wrap_download, .wrap_hi) {
   --k-text: #333333; --k-heading: #333333; --k-heading-rule: #dddddd;
   --k-link: #2b73b7; --k-wikilink1: #008800; --k-wikilink2: #dd3300;
   --k-ul-marker: #999999; --k-ol-marker: #666666;
@@ -10,7 +10,7 @@ body, .slide .wrap_box, .slide .wrap_info, .slide .wrap_tip, .slide .wrap_import
   --k-code-bg: #fbfaf9; --k-code-shadow: #cccccc; --k-pre-shadow-size: 0.5em;
   --k-mark-bg: #ffff99; --k-mark-text: initial; /* initial = inherit */
 }
-.slide, .slide .wrap_box, .slide .wrap_info, .slide .wrap_tip, .slide .wrap_important, .slide .wrap_alert {color: var(--k-text);}
+.slide, .slide.k-dark :is(.wrap_box, .wrap_info, .wrap_tip, .wrap_important, .wrap_alert, .wrap_help, .wrap_todo, .wrap_download, .wrap_hi) {color: var(--k-text);}
 
 /* ---------- page ---------- */
 html, body {margin: 0; padding: 0;}
@@ -87,15 +87,7 @@ hr {border-top: 1px solid var(--k-border); border-bottom: 0; height: 0;}
 .slide img.mediacenter {display: block; margin: 0.3em auto;}
 .slide img.icon {height: 1em; width: auto; vertical-align: -0.1em;}
 
-/* ---------- Wrap plugin (its CSS is not loaded by S5) ---------- */
+/* ---------- Wrap plugin ---------- */
 .slide div.wrap_obr {margin: 0.3em auto 1em; font-style: italic; text-align: center; width: 80%;}
 .slide div.wrap_tabulka {margin: 0.8em 0 0.3em; font-style: italic;}
-.slide .wrap_group:after {content: ""; display: table; clear: both;}
-.slide .wrap_column {float: left; box-sizing: border-box; margin-right: 1.5em;}
-.slide .wrap_half {width: calc(50% - 0.75em);}
-.slide .wrap_column:last-child {margin-right: 0;}
-.slide .wrap_box, .slide .wrap_info, .slide .wrap_tip, .slide .wrap_important, .slide .wrap_alert {padding: 0.3em 0.6em; margin: 0 0 0.6em; border-radius: 3px; background: #f4f4f4; break-inside: avoid;}
-.slide .wrap_info {background: #d1d7df;}
-.slide .wrap_tip {background: #f5f0c8;}
-.slide .wrap_important {background: #ffd39f;}
-.slide .wrap_alert {background: #ffbcaf;}
+.slide div.plugin_wrap {break-inside: avoid;} /* other Wrap styles are taken from the wiki by kamcza-fit.js */

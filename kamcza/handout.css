@@ -14,5 +14,5 @@ body {margin: 1.5em 5%; font-size: 1em;}
 @media print {
   body {margin: 0; font-size: 11pt;}
   .presentation {max-width: none;}
-  .slide th, .slide .wrap_box, .slide .wrap_info, .slide .wrap_tip, .slide .wrap_important, .slide .wrap_alert {print-color-adjust: exact;}
+  .slide th, .slide .plugin_wrap {print-color-adjust: exact;}
 }

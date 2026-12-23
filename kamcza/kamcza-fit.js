@@ -152,32 +152,39 @@
   let timer;
   const later = () => { clearTimeout(timer); timer = setTimeout(fit, 100); };
 
-  /* ---------- interwiki icons ---------- */
-  /* S5 does not load css.php, which contains them */
-  const iwicons = () => {
+  /* ---------- interwiki icons and Wrap plugin: S5 does not load css.php, which contains them ---------- */
+  const wikiStyles = () => {
     const base = document.getElementById('slideProj')?.getAttribute('href')?.split('lib/plugins/')[0];
-    if (base == null || !document.querySelector('a.interwiki')) return;
+    if (base == null || !document.querySelector('a.interwiki, .plugin_wrap')) return;
+    document.querySelector('.presentation').classList.add('dokuwiki'); /* wiki rules are scoped to .dokuwiki, the page content */
     fetch(base + 'lib/exe/css.php').then(r => r.text()).then(t => {
-      const sh = new CSSStyleSheet(), out = [], ok = /^(\.dokuwiki\s+)?(a\.(interwiki|iw_[\w-]+))$/;
+      const sh = new CSSStyleSheet(), wrap = /\.wrap_\w/, icon = /^(\.dokuwiki\s+)?(a\.(interwiki|iw_[\w-]+))$/;
       sh.replaceSync(t.replace(/@import[^;]*;/g, ''));
-      const walk = rules => [...rules].forEach(r => {
-        if (r.cssRules && r.media) { if (![...r.media].some(m => /print/.test(m))) walk(r.cssRules); return; }
-        if (!r.selectorText) return;
-        r.selectorText.split(',').map(x => x.trim().match(ok)).filter(Boolean).forEach(m => out.push(m[2] + ' {' + r.style.cssText + '}'));
+      const walk = (rules, out) => [...rules].forEach(r => {
+        if (r.media) {
+          const o = [];
+          if (![...r.media].some(m => /print/.test(m))) walk(r.cssRules, o);
+          if (o.length) out.push('@media ' + r.media.mediaText + ' {' + o.join('\n') + '}');
+        } else if (wrap.test(r.selectorText)) out.push(r.cssText);
+        else r.selectorText?.split(',').map(x => x.trim().match(icon)).filter(Boolean).forEach(m => out.push(m[2] + ' {' + r.style.cssText + '}'));
       });
-      walk(sh.cssRules);
+      const out = [];
+      walk(sh.cssRules, out);
       const s = document.createElement('style');
       s.textContent = out.join('\n');
-      document.head.prepend(s);
+      document.head.prepend(s); /* before the theme, so the theme wins on equal specificity */
     }).catch(() => {});
   };
 
-  document.addEventListener('DOMContentLoaded', () => contents().forEach(c =>
-    [gather, markBlack, hideHeading, watchImages, makeImageSlide].forEach(step => step(c, c.parentNode))));
-  window.addEventListener('load', () => {
+  document.addEventListener('DOMContentLoaded', () => {
+    contents().forEach(c => [gather, markBlack, hideHeading, watchImages, makeImageSlide].forEach(step => step(c, c.parentNode)));
+    /* start S5 now, not after all images have loaded; images are laid out as they arrive */
+    window.onload = null;
+    startup();
     showHandout();
-    fontScale(); fit();
-    if (on()) iwicons();
+    fit();
+    wikiStyles();
     document.getElementById('slideProj')?.addEventListener('load', () => fontScale()); /* theme CSS is reloaded after the outline */
   });
+  window.addEventListener('load', later);
 })();
