@@ -53,7 +53,7 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 ## Limitations
 
-- **The look is fixed.** Fonts and colours are written in `pretty.css` and are not read from your wiki; only Wrap styles and interwiki icons are. If you use another DokuWiki template or have changed its colours, the slides will still look like the default template. You can adjust the colours at the beginning of `pretty.css`; the colours of dark slides are in `framing.css`.
+- **The look is fixed.** Fonts and colours are defined in `pretty.css` and are not read from your wiki; only Wrap styles and interwiki icons are. If you use another DokuWiki template or have changed its colours, the slides will still look like the default template. You can adjust the colours at the beginning of `pretty.css`; the colours of dark slides are in `framing.css`.
 - **The folder must be named `kamcza`**, otherwise the loader does not run the script.
 
 ## Files
@@ -68,53 +68,13 @@ Updating the S5 plugin through the Extension Manager overwrites `slides.js`, so 
 
 ## Changelog
 
-### v24
-
-- Slide numbers can be typed on the numeric keypad and on keyboards where digits need Shift, such as Czech
-- Fixed: Wrap styles were not loaded on a page with only inline `<wrap>` elements, such as highlighted text
-- On an image slide, a click opens the image only if its address is a plain web address
-- Code: internal class `k-notitle` renamed to `k-nohead`, matching the term “hidden heading”
-- README and code comments made consistent with the current behaviour
-- README: Usage section with keyboard shortcuts, choosing the theme for one page only, tested versions
-
-### v23
-
-- Key T opens the handout at the current slide
-- Fixed: wrong font size at the start of the presentation in v22
-
-### v22
-
-- All Wrap plugin styles (all box types, highlighting, columns, alignment) are taken from the wiki, like interwiki icons
-- The presentation starts as soon as the page is loaded; images are added as they arrive, so the handout is no longer shown while they download
-- GPL 2 license
-- README: two-column screenshot, separate Updating section, clearer wording
-
-### v21
-
-- The loader accepts only safe characters in the theme URL, so it no longer relies on the S5 plugin to clean it
-- Shorter code comments; the README lists dependencies and limitations and shows screenshots
-
-### v20
-
-- A heading that contains ⛶ ⤢ 🗖 or 🖵 is hidden in the same way as an empty one
-- Hidden headings no longer leave a horizontal rule on slides with text or tables
-- Slides with a table or a hidden heading are never split into two columns
-- The handout and print have the look of the theme
-- Fixed: table cell alignment was ignored
-- Fixed: unreadable Wrap boxes on dark slides
-- Fixed: wrong font size and layout after returning from the outline to the slides
-- Fixed: a missing image could hide the other images on an image slide
-- `zavadec-slides.js` renamed to `loader.js`; code cleaned up
-
-### v18
-
-- First published version (v19 was only a test version)
+Changes are described in [Releases](https://github.com/nesetril/kamcza-s5/releases).
 
 ## How it was made
 
 The code was written by Claude (Anthropic's AI assistant) to the specification of Kamil Nešetřil, who uses DokuWiki for teaching. You could call it vibe coding, but not the kind where the first output is accepted. The theme went through 18 versions before it was first published here. The author tested it thoroughly on his own wiki pages, reported what did not work, and discussed the trade-offs before changes were made. Many of the rules above, such as the order of layouts or the dark background detection, come from that process.
 
-It has been tuned to one wiki and its content, so other setups may reveal problems that have not come up yet. Bug reports are welcome in Issues.
+It has been tuned to one wiki and its content, so other setups may reveal problems that have not come up yet. Bug reports are welcome in [Issues](https://github.com/nesetril/kamcza-s5/issues).
 
 ## License
 
